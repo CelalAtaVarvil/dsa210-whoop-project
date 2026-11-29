@@ -4,21 +4,21 @@ date,kickoff_tsi,competition,home,away,gs_goals,opp_goals,watched_at
 2026-07-27,21:00,Friendly,Galatasaray,Venezia,0,3,
 2026-08-02,21:00,Friendly,Galatasaray,Rennes,3,3,
 2026-08-08,21:00,Friendly,Galatasaray,Villarreal,1,2,
-2026-08-14,21:30,Super Lig,Galatasaray,Çorum FK,2,2,
-2026-08-21,21:30,Super Lig,Erzurumspor,Galatasaray,4,0,
-2026-08-29,21:30,Super Lig,Galatasaray,Göztepe,3,2,
-2026-09-04,20:00,Super Lig,Başakşehir,Galatasaray,3,2,
-2026-09-09,22:00,Champions League,Sporting CP,Galatasaray,1,3,
-2026-09-13,20:00,Super Lig,Galatasaray,Kocaelispor,1,0,
-2026-09-19,20:00,Super Lig,Trabzonspor,Galatasaray,0,4,
+2026-08-14,21:30,Super Lig,Galatasaray,Çorum FK,2,2,home
+2026-08-21,21:30,Super Lig,Erzurumspor,Galatasaray,4,0,home
+2026-08-29,21:30,Super Lig,Galatasaray,Göztepe,3,2,stadium
+2026-09-04,20:00,Super Lig,Başakşehir,Galatasaray,3,2,home
+2026-09-09,22:00,Champions League,Sporting CP,Galatasaray,1,3,home
+2026-09-13,20:00,Super Lig,Galatasaray,Kocaelispor,1,0,home
+2026-09-19,20:00,Super Lig,Trabzonspor,Galatasaray,0,4,home
 2026-10-02,17:30,Friendly,Pendikspor,Galatasaray,3,3,
-2026-10-09,20:00,Super Lig,Galatasaray,Kasımpaşa,3,1,
+2026-10-09,20:00,Super Lig,Galatasaray,Kasımpaşa,3,1,home
 2026-10-13,22:00,Champions League,Galatasaray,Barcelona,1,4,stadium
-2026-10-17,16:00,Super Lig,Gençlerbirliği,Galatasaray,1,0,
-2026-10-21,19:45,Champions League,Lille,Galatasaray,4,2,
-2026-10-26,21:30,Super Lig,Galatasaray,Fenerbahçe,2,1,
-2026-10-30,20:00,Super Lig,Konyaspor,Galatasaray,4,0,
-2026-11-03,20:45,Champions League,Galatasaray,VfB Stuttgart,2,0,
-2026-11-07,19:00,Super Lig,Galatasaray,Amed SK,4,3,
-2026-11-21,16:00,Super Lig,Galatasaray,Samsunspor,2,1,
-2026-11-24,20:45,Champions League,Galatasaray,Aston Villa,1,0,
+2026-10-17,16:00,Super Lig,Gençlerbirliği,Galatasaray,1,0,home
+2026-10-21,19:45,Champions League,Lille,Galatasaray,4,2,home
+2026-10-26,21:30,Super Lig,Galatasaray,Fenerbahçe,2,1,abroad
+2026-10-30,20:00,Super Lig,Konyaspor,Galatasaray,4,0,home
+2026-11-03,20:45,Champions League,Galatasaray,VfB Stuttgart,2,0,home
+2026-11-07,19:00,Super Lig,Galatasaray,Amed SK,4,3,home
+2026-11-21,16:00,Super Lig,Galatasaray,Samsunspor,2,1,home
+2026-11-24,20:45,Champions League,Galatasaray,Aston Villa,1,0,home
