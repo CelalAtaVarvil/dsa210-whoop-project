@@ -124,7 +124,7 @@ src/
 figures/                    charts used in this README
 ```
 
-To reproduce: `pip install -r requirements.txt`, then `python src/build_dataset.py` , `python src/part1_recovery_drivers.py` and `python src/first_look.py`. After a new WHOOP export, replace the three CSVs in `data/raw/` and re-run.
+To reproduce: `pip install -r requirements.txt`, then `python src/build_dataset.py`, `python src/part1_recovery_drivers.py` and `python src/first_look.py`. After a new WHOOP export, replace the three CSVs in `data/raw/` and re-run.
 
 ## Status
 
@@ -133,7 +133,8 @@ To reproduce: `pip install -r requirements.txt`, then `python src/build_dataset.
 - [x] Pilot EDA on one match
 - [x] Match calendar dataset
 - [x] First comparison of match nights vs. other nights
-- [ ] Pre-match odds, stadium vs. home labels
+- [x] Stadium / home / abroad labels
+- [ ] Pre-match odds
 - [x] Part 1: drivers of recovery and WHOOP black box
 - [ ] Football played vs. football watched
 - [ ] Out-of-sample test on new matches
