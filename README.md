@@ -122,6 +122,35 @@ Updated with every new WHOOP export (`python src/out_of_sample.py`).
 
 Not testable yet: no loss has been played since the cut-off.
 
+## Event study: the days around a match
+
+Finance measures how a stock moves around a news event by comparing it with its own normal behaviour. I do the same for my body. For each of the 16 competitive matches with a scored night:
+
+- **Expected value:** the mean of my 14 most recent non-match nights before the match window (the *constant-mean* model of an event study).
+- **Abnormal value:** actual minus expected, for the three nights before the match, the match night and the three nights after.
+
+![Event study](figures/event_study.png)
+
+- **No match effect in recovery or HRV.** None of the average abnormal values is significantly different from zero (all |t| < 1.6). The lines for wins swing around zero.
+- **Losses show the same pattern as the first look.** On the night after a loss I spent on average **22 minutes more awake** than my own recent baseline. After wins it was 5 minutes less. With three losses this is a direction, not proof.
+- **Caveat:** matches are only 3–4 days apart, so the windows overlap. The chart shows the average shape around a match, not independent experiments.
+
+## Football played vs. football watched
+
+I also play football. Five evenings in November, I played a full session myself (WHOOP *Soccer* workout, strain ≥ 10). That gives a natural comparison: what does playing football cost my body, compared with watching Galatasaray?
+
+![Played vs watched](figures/played_vs_watched.png)
+
+| Sleep after… | Nights | Recovery | HRV (ms) | Sleep onset |
+|---|---|---|---|---|
+| Other evenings | 121 | 58 | 54 | ≈ 01:50 |
+| Watching Galatasaray | 16 | 66 | 56 | ≈ 01:50 |
+| Playing football | 5 | **39** | **44** | ≈ 03:05 |
+
+- **Playing costs about 20 recovery points and 10 ms of HRV** (permutation p ≈ 0.05 for both). Four of the five nights were below 40 % recovery.
+- **Watching costs nothing.** Match nights are statistically indistinguishable from other nights.
+- Part of the playing cost comes from bedtime: most sessions end late in the evening (four of five after 22:40), and on those nights I fell asleep over an hour later than usual. Part 1 shows both effects, strain and late bedtime, separately.
+
 ## Repository structure
 
 ```
@@ -133,11 +162,13 @@ src/
   part1_recovery_drivers.py drivers of recovery + WHOOP black box -> figures/
   first_look.py             match nights vs. other nights (in-sample)
   out_of_sample.py          tracker for the pre-registered test
+  event_study.py            abnormal values around matches -> figures/event_study.png
+  played_vs_watched.py      football played vs. watched -> figures/played_vs_watched.png
   pilot_barcelona.py        single-match pilot
 figures/                    charts used in this README
 ```
 
-To reproduce: `pip install -r requirements.txt`, then `python src/build_dataset.py`, `python src/part1_recovery_drivers.py`, `python src/first_look.py` and `python src/out_of_sample.py`. After a new WHOOP export, replace the three CSVs in `data/raw/` and re-run.
+To reproduce: `pip install -r requirements.txt`, then `python src/build_dataset.py`, `python src/part1_recovery_drivers.py`, `python src/first_look.py`, `python src/out_of_sample.py`, `python src/event_study.py` and `python src/played_vs_watched.py`. After a new WHOOP export, replace the three CSVs in `data/raw/` and re-run.
 
 ## Status
 
@@ -149,6 +180,7 @@ To reproduce: `pip install -r requirements.txt`, then `python src/build_dataset.
 - [x] Stadium / home / abroad labels
 - [ ] Pre-match odds
 - [x] Part 1: drivers of recovery and WHOOP black box
-- [ ] Football played vs. football watched
+- [x] Event study around matches
+- [x] Football played vs. football watched
 - [ ] Out-of-sample test on new matches
 - [ ] Final report and presentation
