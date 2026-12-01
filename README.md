@@ -50,13 +50,13 @@ A key confounder is bedtime: late kick-offs push sleep later. Sleep onset time a
 
 ## Part 1: what drives my recovery?
 
-Before asking what Galatasaray does to my body, I need to know what a normal night looks like. Using 129 nights (July–November 2026), I regressed next-morning recovery on sleep onset time, sleep duration, the previous day's strain, a weekend indicator and a Galatasaray-match indicator. Standard errors are HAC-robust because consecutive nights are not independent.
+Before asking what Galatasaray does to my body, I need to know what a normal night looks like. Using 142 nights (July–November 2026), I regressed next-morning recovery on sleep onset time, sleep duration, the previous day's strain, a weekend indicator and a Galatasaray-match indicator. Standard errors are HAC-robust because consecutive nights are not independent.
 
 ![What moves my recovery](figures/recovery_drivers.png)
 
-- **Training is the biggest cost.** A hard day (strain 18, typical of my football sessions and long runs) lowers next-morning recovery by about 17 points compared with a typical day (strain 9).
-- **When I sleep matters, not only how long.** Holding sleep duration fixed, every hour later I fall asleep costs about 4 recovery points and 2 ms of HRV. One extra hour of sleep is worth only about 3 points.
-- **Watching Galatasaray costs nothing measurable** once bedtime and training are accounted for.
+- **Training is the biggest cost.** A hard day (strain 18, typical of my football sessions and long runs) lowers next-morning recovery by about 17 points compared with a typical day (strain 8).
+- **When I sleep matters, not only how long.** Holding sleep duration fixed, every hour later I fall asleep costs about 4.5 recovery points and 2.4 ms of HRV. One extra hour of sleep is worth only about 2.5 points.
+- **Watching Galatasaray costs nothing measurable** once bedtime and training are accounted for. If anything, match nights look slightly *better* (+5.6 points), but this is not significant (p = 0.09).
 
 ![Bedtime vs recovery](figures/bedtime_vs_recovery.png)
 
@@ -64,7 +64,7 @@ Before asking what Galatasaray does to my body, I need to know what a normal nig
 
 WHOOP says recovery is built from HRV, resting heart rate, respiratory rate and sleep. Rebuilding it from those four signals with a linear model:
 
-- **HRV alone** predicts **74 %** of the variation in recovery on nights the model has not seen (5 time-ordered train/test splits).
+- **HRV alone** predicts **78 %** of the variation in recovery on nights the model has not seen (5 time-ordered train/test splits).
 - **All four signals** together reach **81 %**.
 - Resting heart rate and HRV are so strongly correlated (−0.87) that their separate regression weights are not interpretable, so the chart shows plain correlations.
 
@@ -90,7 +90,7 @@ A first look at one match, compared with my previous four weeks:
 
 One night proves nothing, but it shows where to look: the effect may live in sleep architecture rather than in the headline recovery score.
 
-## First look: all matches (data up to 16 Nov 2026)
+## First look: all matches (in-sample period, up to 16 Nov 2026)
 
 `data/raw/matches.csv` lists every Galatasaray match since July 2026. Each match is aligned to the main sleep that follows it. One night (Kasımpaşa, 9 Oct) is excluded because WHOOP recorded an irregular daytime main sleep.
 
@@ -108,7 +108,19 @@ One night proves nothing, but it shows where to look: the effect may live in sle
 - **Bedtime matters more than the match:** see Part 1 above.
 - **A pattern worth testing (H2):** after the three competitive losses (Sporting, Trabzonspor, Barcelona) I spent 30, 54 and 42 minutes awake during sleep, an average of 42 min vs. 23.5 min after wins. With only three losses this is not significant (one-sided permutation p ≈ 0.13), so it is stated here **before** seeing the remaining matches and will be tested on them out of sample.
 
-**Pre-registered test (stated on 29 Nov 2026):** for competitive matches played after 16 Nov 2026, awake time during the following sleep will be higher after losses than after wins.
+**Pre-registered test (stated on 29 Nov 2026):** for competitive matches played after 16 Nov 2026, awake time during the following sleep will be higher after losses than after wins. The table above is frozen at the 16 Nov cut-off; later matches go only into the tracker below.
+
+### Out-of-sample tracker
+
+Updated with every new WHOOP export (`python src/out_of_sample.py`).
+
+| Date | Match | Result | Awake (min) | Recovery |
+|---|---|---|---|---|
+| 21 Nov | Galatasaray 2–1 Samsunspor | W | 35 | 97 |
+| 24 Nov | Galatasaray 1–0 Aston Villa | W | 16 | 70 |
+| 30 Nov | Beşiktaş 1–1 Galatasaray | D | *pending* | *pending* |
+
+Not testable yet: no loss has been played since the cut-off.
 
 ## Repository structure
 
@@ -119,12 +131,13 @@ data/
 src/
   build_dataset.py          aligns matches to sleeps -> data/processed/nights.csv
   part1_recovery_drivers.py drivers of recovery + WHOOP black box -> figures/
-  first_look.py             match nights vs. other nights
+  first_look.py             match nights vs. other nights (in-sample)
+  out_of_sample.py          tracker for the pre-registered test
   pilot_barcelona.py        single-match pilot
 figures/                    charts used in this README
 ```
 
-To reproduce: `pip install -r requirements.txt`, then `python src/build_dataset.py`, `python src/part1_recovery_drivers.py` and `python src/first_look.py`. After a new WHOOP export, replace the three CSVs in `data/raw/` and re-run.
+To reproduce: `pip install -r requirements.txt`, then `python src/build_dataset.py`, `python src/part1_recovery_drivers.py`, `python src/first_look.py` and `python src/out_of_sample.py`. After a new WHOOP export, replace the three CSVs in `data/raw/` and re-run.
 
 ## Status
 

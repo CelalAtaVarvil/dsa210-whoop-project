@@ -1,4 +1,7 @@
-"""First look: competitive-match nights vs. all other nights.
+"""First look: competitive-match nights vs. all other nights, in-sample period only.
+
+The in-sample period ends on 16 Nov 2026, the cut-off used for the
+pre-registered test; later matches are evaluated in out_of_sample.py.
 
 Run after build_dataset.py:  python src/first_look.py
 """
@@ -12,7 +15,8 @@ ROOT = Path(__file__).resolve().parents[1]
 rng = np.random.default_rng(0)
 
 n = pd.read_csv(ROOT / "data" / "processed" / "nights.csv", parse_dates=["night"])
-n = n[~n["irregular_sleep"] & (n["night"] >= "2026-07-01")].copy()
+IN_SAMPLE_END = "2026-11-16"
+n = n[~n["irregular_sleep"] & (n["night"] >= "2026-07-01") & (n["night"] <= IN_SAMPLE_END)].copy()
 n["weekend"] = n["night"].dt.dayofweek.isin([4, 5])  # Friday / Saturday evenings
 
 

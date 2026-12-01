@@ -119,8 +119,10 @@ def oos_r2(cols: list[str]) -> tuple[float, float]:
 
 
 print("\nB) Rebuilding WHOOP recovery (out-of-sample R2 with 5 time-ordered splits)")
-for cols in (["hrv"], list(signals)):
+r2 = {}
+for key, cols in (("hrv", ["hrv"]), ("all", list(signals))):
     oos, ins = oos_r2(cols)
+    r2[key] = oos
     print(f"  {' + '.join(cols):40s} out-of-sample R2 = {oos:.2f}   in-sample R2 = {ins:.2f}")
 
 data = n.dropna(subset=list(signals) + ["recovery"])
@@ -144,7 +146,8 @@ ax.set_xlim(-1, 1)
 ax.set_xlabel("Correlation with WHOOP recovery score")
 ax.set_title("WHOOP's recovery score is mostly my HRV", loc="left", fontsize=13, fontweight="bold",
              color=TEXT, pad=22)
-ax.text(0, 1.03, "HRV alone predicts 74% of recovery's variation on unseen nights; all four signals, 81%",
+ax.text(0, 1.03, f"HRV alone predicts {r2['hrv']:.0%} of recovery's variation on unseen nights; "
+        f"all four signals, {r2['all']:.0%}",
         transform=ax.transAxes, fontsize=9.5, color=TEXT2, va="bottom")
 fig.savefig(FIG / "whoop_black_box.png")
 plt.close(fig)
