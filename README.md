@@ -170,7 +170,7 @@ src/
 figures/                    charts used in this README
 ```
 
-To reproduce: `pip install -r requirements.txt`, then `python src/run_all.py`. It runs every step below in order and regenerates all tables and figures. After a new WHOOP export, replace the three CSVs in `data/raw/` and run it again.
+To reproduce: `pip install -r requirements.txt`, then `python src/run_all.py`. It runs every script listed above in order and regenerates all tables and figures. After a new WHOOP export, replace the three CSVs in `data/raw/` and run it again.
 
 ## Status
 
