@@ -17,6 +17,8 @@ STEPS = [
     "out_of_sample.py",           # pre-registered test tracker
     "event_study.py",             # abnormal values around matches
     "played_vs_watched.py",       # football played vs. watched
+    "exploratory_nonwin.py",      # exploratory: wins vs. draws + losses
+    "surprise.py",                # H3: surprise from betting odds
 ]
 
 for step in STEPS:
