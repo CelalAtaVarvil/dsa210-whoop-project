@@ -122,8 +122,9 @@ Updated with every new WHOOP export (`python src/out_of_sample.py`).
 | 4 Dec | Galatasaray 3–2 Çaykur Rizespor | W | 44 | 84 |
 | 8 Dec | AEK Athens 3–3 Galatasaray | D | 33 | 42 |
 | 12 Dec | Eyüpspor 0–4 Galatasaray | W | 12 | 61 |
+| 19 Dec | Galatasaray 1–1 Alanyaspor | D | *pending* | *pending* |
 
-Not testable yet: no loss has been played since the cut-off (four wins, two draws). A side note: after the four new wins I was awake 27 minutes on average, slightly more than the 24 minutes after wins in the in-sample period, so the "wins mean calm nights" half of the pattern is not clearly holding up.
+Not testable yet: no loss has been played since the cut-off (four wins, three draws). A side note: after the four new wins I was awake 27 minutes on average, slightly more than the 24 minutes after wins in the in-sample period, so the "wins mean calm nights" half of the pattern is not clearly holding up.
 
 ## Event study: the days around a match
 
