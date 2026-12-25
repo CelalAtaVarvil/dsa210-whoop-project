@@ -50,13 +50,13 @@ A key confounder is bedtime: late kick-offs push sleep later. Sleep onset time a
 
 ## Part 1: what drives my recovery?
 
-Before asking what Galatasaray does to my body, I need to know what a normal night looks like. Using 157 nights (July – mid-December 2026), I regressed next-morning recovery on sleep onset time, sleep duration, the previous day's strain, a weekend indicator and a Galatasaray-match indicator. Standard errors are HAC-robust because consecutive nights are not independent.
+Before asking what Galatasaray does to my body, I need to know what a normal night looks like. Using 167 nights (July – December 2026), I regressed next-morning recovery on sleep onset time, sleep duration, the previous day's strain, a weekend indicator and a Galatasaray-match indicator. Standard errors are HAC-robust because consecutive nights are not independent.
 
 ![What moves my recovery](figures/recovery_drivers.png)
 
-- **Training is the biggest cost.** A hard day (strain 18, typical of my football sessions and long runs) lowers next-morning recovery by about 18 points compared with a typical day (strain 8).
-- **When I sleep matters, not only how long.** Holding sleep duration fixed, every hour later I fall asleep costs about 4.7 recovery points and 2.5 ms of HRV. One extra hour of sleep is worth only about 2 points.
-- **Watching Galatasaray does not hurt.** Holding bedtime and training fixed, match nights come out about 4.7 points *better*, but this is not significant (p = 0.13). With data up to 8 Dec the same coefficient was significant (p = 0.03); one more week pulled it back. That instability is exactly why a single p-value should not be over-read.
+- **Training is the biggest cost.** A hard day (strain 18, typical of my football sessions and long runs) lowers next-morning recovery by about 19 points compared with a typical day (strain 8).
+- **When I sleep matters, not only how long.** Holding sleep duration fixed, every hour later I fall asleep costs about 4.4 recovery points and 2.4 ms of HRV. One extra hour of sleep is worth only about 2 points.
+- **Watching Galatasaray does not hurt.** Holding bedtime and training fixed, match nights come out about 4.8 points *better*, but this is not significant (p = 0.10). As data arrived, this coefficient moved between p = 0.03 (data up to 8 Dec) and p = 0.13 (up to 15 Dec). That instability is exactly why a single p-value should not be over-read.
 
 ![Bedtime vs recovery](figures/bedtime_vs_recovery.png)
 
@@ -64,7 +64,7 @@ Before asking what Galatasaray does to my body, I need to know what a normal nig
 
 WHOOP says recovery is built from HRV, resting heart rate, respiratory rate and sleep. Rebuilding it from those four signals with a linear model:
 
-- **HRV alone** predicts **79 %** of the variation in recovery on nights the model has not seen (5 time-ordered train/test splits).
+- **HRV alone** predicts **80 %** of the variation in recovery on nights the model has not seen (5 time-ordered train/test splits).
 - **All four signals** together reach **82 %**.
 - Resting heart rate and HRV are so strongly correlated (−0.87) that their separate regression weights are not interpretable, so the chart shows plain correlations.
 
@@ -122,45 +122,47 @@ Updated with every new WHOOP export (`python src/out_of_sample.py`).
 | 4 Dec | Galatasaray 3–2 Çaykur Rizespor | W | 44 | 84 |
 | 8 Dec | AEK Athens 3–3 Galatasaray | D | 33 | 42 |
 | 12 Dec | Eyüpspor 0–4 Galatasaray | W | 12 | 61 |
-| 19 Dec | Galatasaray 1–1 Alanyaspor | D | *pending* | *pending* |
-| 23 Dec | Galatasaray 7–0 Muşspor (Turkish Cup) | W | *pending* | *pending* |
+| 19 Dec | Galatasaray 1–1 Alanyaspor | D | 21 | 68 |
+| 23 Dec | Galatasaray 7–0 Muşspor (Turkish Cup) | W | 8 | 33 † |
 
-Not testable yet: no loss has been played since the cut-off (five wins, three draws). A side note: after the four new wins I was awake 27 minutes on average, slightly more than the 24 minutes after wins in the in-sample period, so the "wins mean calm nights" half of the pattern is not clearly holding up.
+† I played a football session myself right after the Muşspor match (22:32–23:40), so the low recovery that night reflects my own training, not the match.
+
+**Final status: not testable.** The data collection ended on 24 Dec 2026, and Galatasaray did not lose a single competitive match after the 16 Nov cut-off (five wins, three draws). The pre-registered hypothesis therefore could not be confirmed or rejected. The other half of the pattern did hold up: after the five new wins I was awake 23 minutes on average, almost exactly the 24 minutes after wins in the in-sample period.
 
 ## Event study: the days around a match
 
-Finance measures how a stock moves around a news event by comparing it with its own normal behaviour. I do the same for my body. For each of the 20 competitive matches with a scored night:
+Finance measures how a stock moves around a news event by comparing it with its own normal behaviour. I do the same for my body. For each of the 22 competitive matches with a scored night:
 
 - **Expected value:** the mean of my 14 most recent non-match nights before the match window (the *constant-mean* model of an event study).
 - **Abnormal value:** actual minus expected, for the three nights before the match, the match night and the three nights after.
 
 ![Event study](figures/event_study.png)
 
-- **No match effect in recovery or HRV.** None of the average abnormal values is significantly different from zero at the 5 % level (all |t| < 1.8).
-- **Losses show the same pattern as the first look.** On the night after a loss I spent on average **22 minutes more awake** than my own recent baseline. After wins it was 6 minutes less. With three losses this is a direction, not proof.
+- **No match effect in recovery or HRV.** None of the average abnormal values is significantly different from zero at the 5 % level (all |t| < 1.9).
+- **Losses show the same pattern as the first look.** On the night after a loss I spent on average **22 minutes more awake** than my own recent baseline. After wins it was 7 minutes less. With three losses this is a direction, not proof.
 - **Caveat:** matches are only 3–4 days apart, so the windows overlap. The chart shows the average shape around a match, not independent experiments.
 
 ## Football played vs. football watched
 
-I also play football. On six evenings in November and December I played a full session myself (WHOOP *Soccer* workout, strain ≥ 10). That gives a natural comparison: what does playing football cost my body, compared with watching Galatasaray?
+I also play football. On nine evenings in November and December I played a full session myself (WHOOP *Soccer* workout, strain ≥ 10). That gives a natural comparison: what does playing football cost my body, compared with watching Galatasaray?
 
 ![Played vs watched](figures/played_vs_watched.png)
 
 | Sleep after… | Nights | Recovery | HRV (ms) | Sleep onset |
 |---|---|---|---|---|
-| Other evenings | 131 | 58 | 54 | ≈ 01:50 |
-| Watching Galatasaray | 20 | 66 | 56 | ≈ 01:50 |
-| Playing football | 6 | **36** | **42** | ≈ 03:40 |
+| Other evenings | 137 | 59 | 54 | ≈ 01:55 |
+| Watching Galatasaray | 21 | 67 | 56 | ≈ 01:55 |
+| Playing football | 9 | **35** | **40** | ≈ 03:55 |
 
-- **Playing costs about 22 recovery points and 12 ms of HRV** (permutation p ≈ 0.02 for both). Five of the six nights were below 40 % recovery.
+- **Playing costs about 24 recovery points and 13 ms of HRV** (permutation p < 0.01 for both). Eight of the nine nights were below 40 % recovery.
 - **Watching costs nothing.** Match nights are statistically indistinguishable from other nights.
-- Part of the playing cost comes from bedtime: most sessions end late in the evening (five of six after 22:40), and on those nights I fell asleep almost two hours later than usual. Part 1 shows both effects, strain and late bedtime, separately.
+- Part of the playing cost comes from bedtime: most sessions end late in the evening (eight of nine after 22:40), and on those nights I fell asleep almost two hours later than usual. Part 1 shows both effects, strain and late bedtime, separately.
 
 ## Exploratory: do draws hurt like losses?
 
 *Added on 16 Dec 2026, after looking at the data. This is not the pre-registered test (which stays as defined above); it only generates ideas.*
 
-Pooling all 20 competitive matches and treating draws and losses together as "non-wins":
+Pooling all 22 competitive matches and treating draws and losses together as "non-wins":
 
 | Non-win match | Result | Awake vs. baseline (min) | Recovery vs. baseline |
 |---|---|---|---|
@@ -170,9 +172,10 @@ Pooling all 20 competitive matches and treating draws and losses together as "no
 | Galatasaray 1–4 Barcelona | L | +26 | +17 |
 | Beşiktaş 1–1 Galatasaray | D | −4 | +22 |
 | AEK Athens 3–3 Galatasaray | D | −10 | −17 |
+| Galatasaray 1–1 Alanyaspor | D | −12 | +11 |
 
-- **Draws do not behave like losses.** All three draws were followed by *less* awake time than my baseline. The extra wakefulness shows up only after losses.
-- Pooled, non-wins were followed by 12 more awake minutes than wins, but that difference is far from significant (p = 0.46).
+- **Draws do not behave like losses.** All four draws were followed by *less* awake time than my baseline. The extra wakefulness shows up only after losses.
+- Pooled, non-wins were followed by 11 more awake minutes than wins, but that difference is far from significant (p = 0.47).
 
 ## H3: does a surprising result hit harder?
 
@@ -180,7 +183,7 @@ A 1–1 away at Beşiktaş and a 2–2 at home to Çorum are both draws, but onl
 
 ![Surprise](figures/surprise.png)
 
-- **No relationship.** Surprise is not correlated with match-night awake time, recovery or HRV (Spearman |ρ| ≤ 0.15, all p > 0.6, n = 14).
+- **No relationship.** Surprise is not correlated with match-night awake time, recovery or HRV (Spearman |ρ| ≤ 0.15, all p > 0.5, n = 15).
 - The two most disappointing results (Trabzonspor 4–0, Çorum 2–2) went in opposite directions: one of my most restless nights and one of my calmest.
 - Limitation: the odds source covers only the Süper Lig, so the Champions League matches (including two of the three losses) are not in this test.
 
