@@ -3,6 +3,17 @@
 **DSA 210 – Introduction to Data Science · Term Project**
 Celal Ata Varvil · Sabancı University
 
+> ### Key findings
+> Six months of my own WHOOP data (167 scored nights, 30 June – 24 Dec 2026) and every Galatasaray match in that period:
+>
+> 1. **Playing football costs me; watching Galatasaray does not.** After evenings when I played football myself, my next-morning recovery was about **24 points lower** (p < 0.01). After Galatasaray matches it was no lower than on any other night.
+> 2. **Training and bedtime drive my recovery.** A hard training day costs about 19 recovery points; every hour later I fall asleep costs about 4.4 points, even at the same sleep duration.
+> 3. **Losses, not draws, disturb my sleep.** After the three losses I was awake 22 minutes longer than my own baseline; after all four draws I was awake *less* than usual. Three losses are a direction, not proof.
+> 4. **Surprise does not matter.** How unexpected a result was (measured with betting odds) had no relationship with my sleep or recovery.
+> 5. **WHOOP's recovery score is mostly HRV.** HRV alone predicts 80 % of the score's variation on nights the model has not seen.
+>
+> The one pre-registered test could not be run: Galatasaray did not lose a single match after the cut-off date.
+
 ## Motivation
 
 I have worn a WHOOP band 24/7 for about five months without taking it off, and I watch every Galatasaray match live, sometimes at home and sometimes at RAMS Park. This project asks a simple question with a quantitative answer: **does supporting a football team leave a measurable trace on my body?**
@@ -13,8 +24,8 @@ Each match is treated as an *event* in the sense of a financial event study. I f
 
 | Source | Content | Granularity |
 |---|---|---|
-| WHOOP export (`data/raw/`) | Recovery, HRV, resting HR, skin temperature, SpO₂, day strain, sleep stages, sleep timing, workouts | One row per physiological cycle (≈ one day), late June 2026 – present |
-| Match calendar (`data/raw/matches.csv`) | Every Galatasaray match: date, kick-off time, competition, home/away, score, result | One row per match |
+| WHOOP export (`data/raw/`) | Recovery, HRV, resting HR, skin temperature, SpO₂, day strain, sleep stages, sleep timing, workouts | One row per physiological cycle (≈ one day), 30 June – 24 Dec 2026 (167 scored nights) |
+| Match calendar (`data/raw/matches.csv`) | Every Galatasaray match: date, kick-off time, competition, home/away, score, result (29 matches: 23 competitive, 6 friendlies) | One row per match |
 | Pre-match betting odds (`data/raw/odds_superlig.csv`, football-data.co.uk market averages) | Implied win/draw probabilities, used to measure how *surprising* a result was (Süper Lig only) | One row per match |
 | Personal context | Whether I watched at the stadium or at home | One row per match |
 
@@ -27,26 +38,28 @@ All personal data is published in this repository intentionally, so that every r
 
 ## Research questions and hypotheses
 
-**Part 1 – Baseline: understanding my body**
-- How do training load (strain), sleep timing and sleep duration relate to next-day recovery and HRV?
-- Does my physiology show distinct regimes (summer, semester, exam period) that a hidden Markov model can recover without labels?
+**Part 1 – Baseline: understanding my body.** How do training load (strain), sleep timing and sleep duration relate to next-morning recovery and HRV? How is WHOOP's recovery score built?
 
-**Part 2 – Match effect**
-- **H1 (match effect):** Match nights have lower HRV and recovery and worse sleep quality than comparable non-match nights.
-- **H2 (loss asymmetry):** A loss affects me more than a win of the same importance, a physiological analogue of loss aversion.
-- **H3 (surprise):** Unexpected results (measured with pre-match odds) produce larger deviations than expected ones.
-- **H4 (match type & venue):** Champions League matches, derbies and matches watched at the stadium have larger effects.
+**Part 2 – Match effect.** Hypotheses stated at the start of the project, with their outcomes:
 
-A key confounder is bedtime: late kick-offs push sleep later. Sleep onset time and the day's strain are controlled for, so that the match effect is separated from the effect of simply going to bed late.
+| Hypothesis | Outcome |
+|---|---|
+| **H1 (match effect):** match nights have lower HRV and recovery and worse sleep than comparable non-match nights | **Not supported.** No significant difference in any metric, in the raw comparison, the regression or the event study |
+| **H2 (loss asymmetry):** a loss affects me more than a win | **Direction supported, not proven.** Clear pattern in awake time after the 3 losses; the pre-registered out-of-sample test could not be run (no losses after the cut-off) |
+| **H3 (surprise):** unexpected results produce larger deviations than expected ones | **Not supported.** No correlation between surprise and any metric |
+| **H4 (match type & venue):** Champions League, derbies and stadium visits have larger effects | **Not testable.** Only two matches were watched at the stadium; Champions League and league matches showed no difference |
 
-## Methods (planned)
+A key confounder is bedtime: late kick-offs push sleep later. Sleep onset time and the previous day's strain are controlled for, so that the match effect is separated from the effect of simply going to bed late.
 
-- Exploratory data analysis and data cleaning (cycle-to-night alignment, calibration period, naps)
-- Baseline regression of recovery / HRV on strain, sleep onset, sleep duration and day of week
-- Event study: abnormal values and cumulative abnormal values over a window around each match
-- Hypothesis tests (permutation tests, which suit a small sample of autocorrelated daily data)
-- Mediation analysis: how much of the match effect works through sleep disruption
-- **Out-of-sample check:** the models are fixed in November 2026 and then tested on matches played after that date, until the submission deadline
+## Methods
+
+- **Alignment.** WHOOP data come in physiological cycles (wake to wake). Each cycle is mapped to the evening it starts from (sleep onset minus 12 hours), and each match to the main sleep that follows it. The calibration period before 30 June and one night with an irregular daytime main sleep are excluded.
+- **Drivers of recovery.** Ordinary least squares regression of next-morning recovery, HRV and resting heart rate on sleep onset time, sleep duration, previous-day strain, a weekend indicator and a match indicator. Consecutive nights are autocorrelated, so standard errors are HAC (Newey–West, 3 lags).
+- **WHOOP black box.** Linear regression of recovery on the raw overnight signals, scored out of sample with 5 time-ordered train/test splits.
+- **Group comparisons.** Two-sided permutation tests on differences in means (10,000–20,000 shuffles), which make no normality assumption and suit small groups.
+- **Event study.** For each match, the expected value is the mean of the 14 most recent non-match nights before the window; abnormal value = actual − expected, for nights −3 to +3 around the match.
+- **Surprise (H3).** Pre-match market-average odds converted to probabilities (bookmaker margin removed); surprise = actual points − expected points; Spearman rank correlations with match-night abnormal values.
+- **Pre-registration.** After the first look at the data, one hypothesis was written down on 29 Nov 2026 with a cut-off of 16 Nov; matches after the cut-off were kept apart as an out-of-sample test. Analyses added later are labelled *exploratory*.
 
 ## Part 1: what drives my recovery?
 
