@@ -16,7 +16,7 @@ Celal Ata Varvil · Sabancı University
 
 ## Motivation
 
-I have worn a WHOOP band 24/7 for about five months without taking it off, and I watch every Galatasaray match live, sometimes at home and sometimes at RAMS Park. This project asks a simple question with a quantitative answer: **does supporting a football team leave a measurable trace on my body?**
+I have worn a WHOOP band 24/7 for six months without taking it off, and I watch every Galatasaray match live, sometimes at home and sometimes at RAMS Park. This project asks a simple question with a quantitative answer: **does supporting a football team leave a measurable trace on my body?**
 
 Each match is treated as an *event* in the sense of a financial event study. I first model what a "normal" night looks like for me, then measure how far match nights deviate from that baseline. The same way finance measures abnormal returns around news, I measure **abnormal recovery, HRV and sleep** around matches.
 
@@ -34,7 +34,7 @@ All personal data is published in this repository intentionally, so that every r
 **Notes on the data**
 - WHOOP organises data by *physiological cycle* (wake to wake), not by calendar day. The recovery assigned to a cycle reflects the sleep that started the night before, so every match is aligned to the sleep that follows it.
 - The first days of the export (before 30 June 2026) contain no recovery or sleep scores and are excluded as a calibration period.
-- The export does not include minute-level heart rate. However, WHOOP's automatically detected activities provide a coarse in-match signal (see the pilot below).
+- The export does not include minute-level heart rate. However, WHOOP's automatically detected activities provide a coarse in-match signal (see the pilot in the appendix).
 
 ## Research questions and hypotheses
 
