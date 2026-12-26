@@ -168,6 +168,32 @@ Produced by `python src/out_of_sample.py`.
 
 **Final status: not testable.** The data collection ended on 24 Dec 2026, and Galatasaray did not lose a single competitive match after the 16 Nov cut-off (five wins, three draws). The pre-registered hypothesis therefore could not be confirmed or rejected. The other half of the pattern did hold up: after the five new wins I was awake 23 minutes on average, almost exactly the 24 minutes after wins in the in-sample period.
 
+## Conclusion
+
+I started this project expecting to find Galatasaray in my heart-rate data. Six months and 22 matches later, the answer is mostly no: **the matches I watch leave no measurable mark on my recovery, HRV or sleep**, whether Galatasaray wins, draws or plays the Champions League. What does move my body is far more ordinary: how hard I trained, especially when I play football myself, and how late I go to bed.
+
+The one place where Galatasaray may still show up is **losses**: the three losses in the data were each followed by more wakefulness than usual, while draws, even disappointing ones, were not. That is consistent with loss aversion, but three nights cannot prove it, and the out-of-sample test I pre-registered never got its chance because Galatasaray stopped losing.
+
+The broader lesson is about method. Several results that looked significant on one week's data (the match coefficient, for example) moved as more data arrived. Writing the hypothesis down in advance, keeping later matches apart, and labelling after-the-fact analyses as exploratory are what keep a one-person, few-events study honest.
+
+## Limitations
+
+- **One person.** All results describe my body and my habits; they say nothing about fans in general.
+- **Few events.** 22 scored competitive matches, of which only 3 losses and 4 draws. Most match comparisons have low statistical power.
+- **Daily data only.** The WHOOP export has no minute-level heart rate, so in-match reactions are visible only indirectly (through automatically detected activities).
+- **Confounding.** Matches, training and late nights overlap; regressions control for bedtime and strain, but other factors (caffeine, alcohol, stress from exams) were not recorded, because I did not use the WHOOP journal.
+- **Overlapping windows.** Matches are 3–4 days apart, so event-study windows overlap and are not independent.
+- **Odds coverage.** Betting odds were available only for Süper Lig matches, so the surprise test leaves out the Champions League and the cup.
+- **WHOOP is a black box.** Recovery, HRV and sleep stages are WHOOP's own estimates, not clinical measurements.
+
+## Future work
+
+- **More seasons and more losses**, to finally run the pre-registered test.
+- **Minute-level heart rate** (for example from an Apple Health or WHOOP API export), to see reactions to goals inside the match.
+- **A journal** (caffeine, alcohol, exam days) to control for the confounders listed above.
+- **Mediation analysis:** how much of the cost of playing football works through late bedtime rather than physical strain.
+- **Regime detection** with a hidden Markov model, to see whether summer, semester and exam periods appear as distinct physiological states.
+
 ## Appendix: how the analysis developed
 
 These two early analyses are kept because they show where the hypotheses came from. Their numbers come from the data available at the time.
@@ -232,20 +258,4 @@ src/
 figures/                    charts used in this README
 ```
 
-To reproduce: `pip install -r requirements.txt`, then `python src/run_all.py`. It runs every script listed above in order and regenerates all tables and figures. After a new WHOOP export, replace the three CSVs in `data/raw/` and run it again.
-
-## Status
-
-- [x] Project idea
-- [x] Data collected (WHOOP export)
-- [x] Pilot EDA on one match
-- [x] Match calendar dataset
-- [x] First comparison of match nights vs. other nights
-- [x] Stadium / home / abroad labels
-- [x] Pre-match odds and surprise test (H3)
-- [x] Exploratory: draws vs. losses
-- [x] Part 1: drivers of recovery and WHOOP black box
-- [x] Event study around matches
-- [x] Football played vs. football watched
-- [ ] Out-of-sample test on new matches
-- [ ] Final report and presentation
+To reproduce: `pip install -r requirements.txt`, then `python src/run_all.py`. It runs every script listed above in order and regenerates all tables and figures. The data in this repository are frozen as of 24 Dec 2026; with a newer WHOOP export, replace the three CSVs in `data/raw/` and run it again.
