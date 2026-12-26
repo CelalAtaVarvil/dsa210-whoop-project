@@ -47,7 +47,7 @@ All personal data is published in this repository intentionally, so that every r
 | **H1 (match effect):** match nights have lower HRV and recovery and worse sleep than comparable non-match nights | **Not supported.** No significant difference in any metric, in the raw comparison, the regression or the event study |
 | **H2 (loss asymmetry):** a loss affects me more than a win | **Direction supported, not proven.** Clear pattern in awake time after the 3 losses; the pre-registered out-of-sample test could not be run (no losses after the cut-off) |
 | **H3 (surprise):** unexpected results produce larger deviations than expected ones | **Not supported.** No correlation between surprise and any metric |
-| **H4 (match type & venue):** Champions League, derbies and stadium visits have larger effects | **Not testable.** Only two matches were watched at the stadium; Champions League and league matches showed no difference |
+| **H4 (match type & venue):** Champions League, derbies and stadium visits have larger effects | **Not testable.** Only two matches were watched at the stadium, and six Champions League matches are too few for a reliable comparison |
 
 A key confounder is bedtime: late kick-offs push sleep later. Sleep onset time and the previous day's strain are controlled for, so that the match effect is separated from the effect of simply going to bed late.
 
@@ -85,76 +85,6 @@ WHOOP says recovery is built from HRV, resting heart rate, respiratory rate and 
 
 In practice: **my recovery score is mostly my HRV**, and my HRV is mostly driven by how hard I trained and how late I went to bed.
 
-## Pilot: Galatasaray 1–4 Barcelona (13 Oct 2026, watched at the stadium)
-
-A first look at one match, compared with my previous four weeks:
-
-| Metric (night after the match) | Match night | 4-week average |
-|---|---|---|
-| HRV (ms) | 55 | 55.4 |
-| Recovery (%) | 74 | 60.5 |
-| Awake time during sleep (min) | **42** | 20.5 |
-| Deep sleep (min) | **77** | 97.0 |
-| Sleep onset | 02:28 | ≈ 01:30 |
-
-- WHOOP automatically detected an activity from **22:27 to 22:48** (max HR 166), overlapping the 28th-minute Galatasaray goal, and a walk from **23:51 to 00:06**, matching the exit from the stadium.
-- HRV dropped from 68 the night before to 55 and rebounded to 69 the next night, but 55 is my normal level. Recovery was not hurt.
-- The clearest trace was in **sleep quality**: twice my usual awake time and deep sleep in my bottom 13 % of nights.
-
-One night proves nothing, but it shows where to look: the effect may live in sleep architecture rather than in the headline recovery score.
-
-## First look: all matches (in-sample period, up to 16 Nov 2026)
-
-`data/raw/matches.csv` lists every Galatasaray match since July 2026. Each match is aligned to the main sleep that follows it. One night (Kasımpaşa, 9 Oct) is excluded because WHOOP recorded an irregular daytime main sleep.
-
-**Competitive match nights (n = 14) vs. all other nights (n = 109)**, permutation tests:
-
-| Metric | Match nights | Other nights | p |
-|---|---|---|---|
-| Recovery (%) | 64.1 | 57.7 | 0.32 |
-| HRV (ms) | 54.3 | 53.5 | 0.81 |
-| Asleep (min) | 461 | 410 | 0.07 |
-| Awake during sleep (min) | 26.4 | 25.1 | 0.89 |
-| Deep sleep (min) | 97.6 | 99.6 | 0.76 |
-
-- **No overall match effect.** On average, match nights look like any other night, even after controlling for sleep onset, previous-day strain and weekend.
-- **Bedtime matters more than the match:** see Part 1 above.
-- **A pattern worth testing (H2):** after the three competitive losses (Sporting, Trabzonspor, Barcelona) I spent 30, 54 and 42 minutes awake during sleep, an average of 42 min vs. 23.5 min after wins. With only three losses this is not significant (one-sided permutation p ≈ 0.13), so it is stated here **before** seeing the remaining matches and will be tested on them out of sample.
-
-**Pre-registered test (stated on 29 Nov 2026):** for competitive matches played after 16 Nov 2026, awake time during the following sleep will be higher after losses than after wins. The table above is frozen at the 16 Nov cut-off; later matches go only into the tracker below.
-
-### Out-of-sample tracker
-
-Updated with every new WHOOP export (`python src/out_of_sample.py`).
-
-| Date | Match | Result | Awake (min) | Recovery |
-|---|---|---|---|---|
-| 21 Nov | Galatasaray 2–1 Samsunspor | W | 35 | 97 |
-| 24 Nov | Galatasaray 1–0 Aston Villa | W | 16 | 70 |
-| 30 Nov | Beşiktaş 1–1 Galatasaray | D | 45 | 77 |
-| 4 Dec | Galatasaray 3–2 Çaykur Rizespor | W | 44 | 84 |
-| 8 Dec | AEK Athens 3–3 Galatasaray | D | 33 | 42 |
-| 12 Dec | Eyüpspor 0–4 Galatasaray | W | 12 | 61 |
-| 19 Dec | Galatasaray 1–1 Alanyaspor | D | 21 | 68 |
-| 23 Dec | Galatasaray 7–0 Muşspor (Turkish Cup) | W | 8 | 33 † |
-
-† I played a football session myself right after the Muşspor match (22:32–23:40), so the low recovery that night reflects my own training, not the match.
-
-**Final status: not testable.** The data collection ended on 24 Dec 2026, and Galatasaray did not lose a single competitive match after the 16 Nov cut-off (five wins, three draws). The pre-registered hypothesis therefore could not be confirmed or rejected. The other half of the pattern did hold up: after the five new wins I was awake 23 minutes on average, almost exactly the 24 minutes after wins in the in-sample period.
-
-## Event study: the days around a match
-
-Finance measures how a stock moves around a news event by comparing it with its own normal behaviour. I do the same for my body. For each of the 22 competitive matches with a scored night:
-
-- **Expected value:** the mean of my 14 most recent non-match nights before the match window (the *constant-mean* model of an event study).
-- **Abnormal value:** actual minus expected, for the three nights before the match, the match night and the three nights after.
-
-![Event study](figures/event_study.png)
-
-- **No match effect in recovery or HRV.** None of the average abnormal values is significantly different from zero at the 5 % level (all |t| < 1.9).
-- **Losses show the same pattern as the first look.** On the night after a loss I spent on average **22 minutes more awake** than my own recent baseline. After wins it was 7 minutes less. With three losses this is a direction, not proof.
-- **Caveat:** matches are only 3–4 days apart, so the windows overlap. The chart shows the average shape around a match, not independent experiments.
-
 ## Football played vs. football watched
 
 I also play football. On nine evenings in November and December I played a full session myself (WHOOP *Soccer* workout, strain ≥ 10). That gives a natural comparison: what does playing football cost my body, compared with watching Galatasaray?
@@ -171,9 +101,22 @@ I also play football. On nine evenings in November and December I played a full 
 - **Watching costs nothing.** Match nights are statistically indistinguishable from other nights.
 - Part of the playing cost comes from bedtime: most sessions end late in the evening (eight of nine after 22:40), and on those nights I fell asleep almost two hours later than usual. Part 1 shows both effects, strain and late bedtime, separately.
 
-## Exploratory: do draws hurt like losses?
+## Event study: the days around a match
 
-*Added on 16 Dec 2026, after looking at the data. This is not the pre-registered test (which stays as defined above); it only generates ideas.*
+Finance measures how a stock moves around a news event by comparing it with its own normal behaviour. I do the same for my body. For each of the 22 competitive matches with a scored night:
+
+- **Expected value:** the mean of my 14 most recent non-match nights before the match window (the *constant-mean* model of an event study).
+- **Abnormal value:** actual minus expected, for the three nights before the match, the match night and the three nights after.
+
+![Event study](figures/event_study.png)
+
+- **No match effect in recovery or HRV.** None of the average abnormal values is significantly different from zero at the 5 % level (all |t| < 1.9).
+- **Losses show the same pattern as the first look (appendix).** On the night after a loss I spent on average **22 minutes more awake** than my own recent baseline. After wins it was 7 minutes less. With three losses this is a direction, not proof.
+- **Caveat:** matches are only 3–4 days apart, so the windows overlap. The chart shows the average shape around a match, not independent experiments.
+
+## Losses vs. draws (exploratory)
+
+*Added on 16 Dec 2026, after looking at the data. This is not the pre-registered test (see below); it only generates ideas.*
 
 Pooling all 22 competitive matches and treating draws and losses together as "non-wins":
 
@@ -199,6 +142,75 @@ A 1–1 away at Beşiktaş and a 2–2 at home to Çorum are both draws, but onl
 - **No relationship.** Surprise is not correlated with match-night awake time, recovery or HRV (Spearman |ρ| ≤ 0.15, all p > 0.5, n = 15).
 - The two most disappointing results (Trabzonspor 4–0, Çorum 2–2) went in opposite directions: one of my most restless nights and one of my calmest.
 - Limitation: the odds source covers only the Süper Lig, so the Champions League matches (including two of the three losses) are not in this test.
+
+## The pre-registered test (H2)
+
+In the first look at the data (in-sample period up to 16 Nov, see the appendix), one pattern stood out: after the three competitive losses (Sporting, Trabzonspor, Barcelona) I spent 30, 54 and 42 minutes awake during sleep, an average of 42 minutes against 23.5 after wins. With only three losses this was not significant (one-sided permutation p ≈ 0.13). Rather than claim it, I wrote it down as a hypothesis **before** seeing more matches.
+
+**Pre-registered test (stated on 29 Nov 2026):** for competitive matches played after 16 Nov 2026, awake time during the following sleep will be higher after losses than after wins. The in-sample analysis was frozen at the cut-off, and later matches went only into the table below.
+
+### Out-of-sample matches
+
+Produced by `python src/out_of_sample.py`.
+
+| Date | Match | Result | Awake (min) | Recovery |
+|---|---|---|---|---|
+| 21 Nov | Galatasaray 2–1 Samsunspor | W | 35 | 97 |
+| 24 Nov | Galatasaray 1–0 Aston Villa | W | 16 | 70 |
+| 30 Nov | Beşiktaş 1–1 Galatasaray | D | 45 | 77 |
+| 4 Dec | Galatasaray 3–2 Çaykur Rizespor | W | 44 | 84 |
+| 8 Dec | AEK Athens 3–3 Galatasaray | D | 33 | 42 |
+| 12 Dec | Eyüpspor 0–4 Galatasaray | W | 12 | 61 |
+| 19 Dec | Galatasaray 1–1 Alanyaspor | D | 21 | 68 |
+| 23 Dec | Galatasaray 7–0 Muşspor (Turkish Cup) | W | 8 | 33 † |
+
+† I played a football session myself right after the Muşspor match (22:32–23:40), so the low recovery that night reflects my own training, not the match.
+
+**Final status: not testable.** The data collection ended on 24 Dec 2026, and Galatasaray did not lose a single competitive match after the 16 Nov cut-off (five wins, three draws). The pre-registered hypothesis therefore could not be confirmed or rejected. The other half of the pattern did hold up: after the five new wins I was awake 23 minutes on average, almost exactly the 24 minutes after wins in the in-sample period.
+
+## Appendix: how the analysis developed
+
+These two early analyses are kept because they show where the hypotheses came from. Their numbers come from the data available at the time.
+
+<details>
+<summary><b>Pilot on one match and the in-sample first look</b> (click to expand)</summary>
+
+### Pilot: Galatasaray 1–4 Barcelona (13 Oct 2026, watched at the stadium)
+
+A first look at one match, compared with my previous four weeks:
+
+| Metric (night after the match) | Match night | 4-week average |
+|---|---|---|
+| HRV (ms) | 55 | 55.4 |
+| Recovery (%) | 74 | 60.5 |
+| Awake time during sleep (min) | **42** | 20.5 |
+| Deep sleep (min) | **77** | 97.0 |
+| Sleep onset | 02:28 | ≈ 01:30 |
+
+- WHOOP automatically detected an activity from **22:27 to 22:48** (max HR 166), overlapping the 28th-minute Galatasaray goal, and a walk from **23:51 to 00:06**, matching the exit from the stadium.
+- HRV dropped from 68 the night before to 55 and rebounded to 69 the next night, but 55 is my normal level. Recovery was not hurt.
+- The clearest trace was in **sleep quality**: twice my usual awake time and deep sleep in my bottom 13 % of nights.
+
+One night proves nothing, but it shows where to look: the effect may live in sleep architecture rather than in the headline recovery score.
+
+### First look: all matches (in-sample period, up to 16 Nov 2026)
+
+`data/raw/matches.csv` lists every Galatasaray match since July 2026. Each match is aligned to the main sleep that follows it. One night (Kasımpaşa, 9 Oct) is excluded because WHOOP recorded an irregular daytime main sleep.
+
+**Competitive match nights (n = 14) vs. all other nights (n = 109)**, permutation tests:
+
+| Metric | Match nights | Other nights | p |
+|---|---|---|---|
+| Recovery (%) | 64.1 | 57.7 | 0.32 |
+| HRV (ms) | 54.3 | 53.5 | 0.81 |
+| Asleep (min) | 461 | 410 | 0.07 |
+| Awake during sleep (min) | 26.4 | 25.1 | 0.89 |
+| Deep sleep (min) | 97.6 | 99.6 | 0.76 |
+
+- **No overall match effect.** On average, match nights look like any other night, even after controlling for sleep onset, previous-day strain and weekend.
+- **Bedtime matters more than the match:** see Part 1.
+
+</details>
 
 ## Repository structure
 
