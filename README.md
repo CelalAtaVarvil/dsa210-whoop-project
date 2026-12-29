@@ -4,7 +4,7 @@
 Celal Ata Varvil · Sabancı University
 
 > ### Key findings
-> Six months of my own WHOOP data (167 scored nights, 30 June – 24 Dec 2026) and every Galatasaray match in that period:
+> Six months of my own WHOOP data (173 scored nights, 30 June – 24 Dec 2026) and every Galatasaray match in that period:
 >
 > 1. **Playing football costs me; watching Galatasaray does not.** After evenings when I played football myself, my next-morning recovery was about **24 points lower** (p < 0.01). After Galatasaray matches it was no lower than on any other night.
 > 2. **Training and bedtime drive my recovery.** A hard training day costs about 19 recovery points; every hour later I fall asleep costs about 4.4 points, even at the same sleep duration.
@@ -24,7 +24,7 @@ Each match is treated as an *event* in the sense of a financial event study. I f
 
 | Source | Content | Granularity |
 |---|---|---|
-| WHOOP export (`data/raw/`) | Recovery, HRV, resting HR, skin temperature, SpO₂, day strain, sleep stages, sleep timing, workouts | One row per physiological cycle (≈ one day), 30 June – 24 Dec 2026 (167 scored nights) |
+| WHOOP export (`data/raw/`) | Recovery, HRV, resting HR, skin temperature, SpO₂, day strain, sleep stages, sleep timing, workouts | One row per physiological cycle (≈ one day), 30 June – 24 Dec 2026 (173 scored nights; 167 usable in the regressions after removing irregular daytime sleeps and nights without a previous-day strain) |
 | Match calendar (`data/raw/matches.csv`) | Every Galatasaray match: date, kick-off time, competition, home/away, score, result (29 matches: 23 competitive, 6 friendlies) | One row per match |
 | Pre-match betting odds (`data/raw/odds_superlig.csv`, football-data.co.uk market averages) | Implied win/draw probabilities, used to measure how *surprising* a result was (Süper Lig only) | One row per match |
 | Personal context | Whether I watched at the stadium or at home | One row per match |
