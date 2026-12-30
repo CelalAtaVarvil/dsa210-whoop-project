@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>My Body on Match Day – slides</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  :root {
+    --ink: #191919; --ink2: #5c5c5c; --line: #e6e6e6; --bg: #ffffff;
+    --accent: #c8102e; --accent-soft: #fbeaec; --blue: #257de0; --gold: #f2a600;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg); }
+  body { font-family: "Inter", "DejaVu Sans", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .slide { width: 1280px; height: 720px; padding: 56px 72px 48px; position: relative; overflow: hidden; page-break-after: always; display: flex; flex-direction: column; }
+  .slide:last-child { page-break-after: auto; }
+  .kicker { font-size: 15px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+  h1 { font-size: 40px; line-height: 1.15; font-weight: 700; letter-spacing: -.01em; margin-bottom: 14px; max-width: 1080px; }
+  .sub { font-size: 20px; line-height: 1.45; color: var(--ink2); max-width: 1040px; }
+  .fig { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0; margin-top: 18px; }
+  .fig img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .foot { position: absolute; left: 72px; right: 72px; bottom: 22px; display: flex; justify-content: space-between; font-size: 12px; color: #9a9a9a; border-top: 1px solid var(--line); padding-top: 8px; }
+  .row { display: flex; gap: 24px; }
+  .stat { flex: 1; border: 1px solid var(--line); border-radius: 12px; padding: 22px 24px; }
+  .stat .n { font-size: 44px; font-weight: 700; letter-spacing: -.02em; }
+  .stat .l { font-size: 16px; color: var(--ink2); margin-top: 6px; line-height: 1.4; }
+  .stat.hl { background: var(--accent-soft); border-color: transparent; }
+  .stat.hl .n { color: var(--accent); }
+  ul.points { list-style: none; margin-top: 8px; }
+  ul.points li { font-size: 21px; line-height: 1.45; padding-left: 26px; position: relative; margin-bottom: 14px; }
+  ul.points li::before { content: ""; position: absolute; left: 0; top: 11px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+  ul.points li b { font-weight: 700; }
+  table { border-collapse: collapse; font-size: 19px; }
+  th, td { text-align: left; padding: 10px 18px; border-bottom: 1px solid var(--line); }
+  th { font-size: 14px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink2); font-weight: 600; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .pill { display: inline-block; font-size: 14px; font-weight: 600; padding: 4px 10px; border-radius: 99px; }
+  .pill.l { background: var(--accent-soft); color: var(--accent); }
+  .pill.d { background: #eef4fd; color: var(--blue); }
+  /* title slide */
+  .title { background: var(--ink); color: #fff; justify-content: center; }
+  .title .kicker { color: #ff8a9a; }
+  .title h1 { font-size: 62px; margin-bottom: 22px; }
+  .title .sub { color: #cfcfcf; font-size: 24px; }
+  .title .who { margin-top: 48px; font-size: 18px; color: #a8a8a8; line-height: 1.6; }
+  .title .stripe { position: absolute; right: 0; top: 0; bottom: 0; width: 14px; background: linear-gradient(var(--accent) 50%, var(--gold) 50%); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 22px; flex: 1; min-height: 0; }
+  .box { border: 1px solid var(--line); border-radius: 12px; padding: 22px 26px; }
+  .box h3 { font-size: 15px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink2); margin-bottom: 12px; }
+  .box p, .box li { font-size: 18px; line-height: 1.5; }
+  .box ul { padding-left: 20px; }
+  .big { font-size: 80px; font-weight: 800; color: var(--accent); letter-spacing: -.03em; line-height: 1; }
+</style>
+</head>
+<body>
+
+<!-- 1. Title -->
+<section class="slide title">
+  <div class="stripe"></div>
+  <div class="kicker">DSA 210 · Term project</div>
+  <h1>My Body on Match Day</h1>
+  <p class="sub">Does supporting Galatasaray leave a measurable trace on my body?<br>Six months of my own WHOOP data, every match, one event study.</p>
+  <p class="who">Celal Ata Varvil · Sabancı University · January 2027<br>github.com/CelalAtaVarvil/dsa210-whoop-project</p>
+</section>
+
+<!-- 2. Data -->
+<section class="slide">
+  <div class="kicker">The data</div>
+  <h1>A wearable I never took off, and a team I never miss</h1>
+  <p class="sub">Each match is treated like news in a financial event study: compare the night after it with my own normal nights.</p>
+  <div class="row" style="margin-top:36px">
+    <div class="stat"><div class="n">173</div><div class="l">nights scored by WHOOP<br>30 Jun – 24 Dec 2026</div></div>
+    <div class="stat"><div class="n">29</div><div class="l">Galatasaray matches<br>23 competitive, 6 friendlies</div></div>
+    <div class="stat"><div class="n">15</div><div class="l">Süper Lig matches with<br>pre-match betting odds</div></div>
+    <div class="stat"><div class="n">9</div><div class="l">evenings I played<br>football myself</div></div>
+  </div>
+  <ul class="points" style="margin-top:36px">
+    <li>Every match is aligned to <b>the sleep that follows it</b>: WHOOP measures recovery and HRV overnight.</li>
+    <li>Late kick-offs mean late bedtimes, so <b>bedtime and training are controlled for</b> before blaming the match.</li>
+  </ul>
+  <div class="foot"><span>My Body on Match Day</span><span>2</span></div>
+</section>
+
+<!-- 3. Drivers -->
+<section class="slide">
+  <div class="kicker">Part 1 · What drives my recovery</div>
+  <h1>Training and bedtime move my recovery. Galatasaray does not.</h1>
+  <p class="sub">Regression on 167 nights, HAC standard errors. A hard training day costs ~19 points; every hour later to bed ~4.4 points, even at the same sleep length.</p>
+  <div class="fig"><img src="../figures/recovery_drivers.png" alt="What moves my recovery"></div>
+  <div class="foot"><span>My Body on Match Day</span><span>3</span></div>
+</section>
+
+<!-- 4. Played vs watched -->
+<section class="slide">
+  <div class="kicker">The headline result</div>
+  <h1>Playing football costs me about 24 recovery points. Watching costs nothing.</h1>
+  <p class="sub">8 of 9 nights after playing were below 40 % recovery (permutation p &lt; 0.01). Nights after Galatasaray matches look like any other night.</p>
+  <div class="fig"><img src="../figures/played_vs_watched.png" alt="Played vs watched"></div>
+  <div class="foot"><span>My Body on Match Day</span><span>4</span></div>
+</section>
+
+<!-- 5. Event study -->
+<section class="slide">
+  <div class="kicker">Event study · 22 matches</div>
+  <h1>Around a match, nothing moves – except my sleep after losses</h1>
+  <p class="sub">Abnormal value = actual − my 14-night baseline. No night around a match differs significantly from zero <span style="white-space:nowrap">(all |t| &lt; 1.9)</span>.</p>
+  <div class="fig"><img src="../figures/event_study.png" alt="Event study"></div>
+  <div class="foot"><span>My Body on Match Day</span><span>5</span></div>
+</section>
+
+<!-- 6. Losses vs draws -->
+<section class="slide">
+  <div class="kicker">Losses vs. draws (exploratory)</div>
+  <h1>Losses keep me awake. Draws, even bad ones, do not.</h1>
+  <div class="two">
+    <div>
+      <table>
+        <tr><th>Match</th><th></th><th style="text-align:right">Awake vs. baseline</th></tr>
+        <tr><td>Trabzonspor 4–0 GS</td><td><span class="pill l">Loss</span></td><td class="num">+38 min</td></tr>
+        <tr><td>GS 1–4 Barcelona</td><td><span class="pill l">Loss</span></td><td class="num">+26 min</td></tr>
+        <tr><td>Sporting 3–1 GS</td><td><span class="pill l">Loss</span></td><td class="num">+3 min</td></tr>
+        <tr><td>GS 2–2 Çorum FK</td><td><span class="pill d">Draw</span></td><td class="num">−19 min</td></tr>
+        <tr><td>GS 1–1 Alanyaspor</td><td><span class="pill d">Draw</span></td><td class="num">−12 min</td></tr>
+        <tr><td>AEK 3–3 GS</td><td><span class="pill d">Draw</span></td><td class="num">−10 min</td></tr>
+        <tr><td>Beşiktaş 1–1 GS</td><td><span class="pill d">Draw</span></td><td class="num">−4 min</td></tr>
+      </table>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <div class="box"><h3>What it suggests</h3><p>A physiological echo of <b>loss aversion</b>: only losses disturbed my sleep. After wins I was awake 7 minutes <i>less</i> than usual.</p></div>
+      <div class="box"><h3>Why it is not proof</h3><p>Only 3 losses. This analysis was added after seeing the data, so it is labelled exploratory.</p></div>
+      <div class="box"><h3>Surprise (H3)</h3><p>Measured with betting odds, how unexpected a result was had <b>no relationship</b> with my sleep (|ρ| ≤ 0.15, n = 15).</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>My Body on Match Day</span><span>6</span></div>
+</section>
+
+<!-- 7. Pre-registration + black box -->
+<section class="slide">
+  <div class="kicker">Keeping it honest</div>
+  <h1>I pre-registered the loss hypothesis. Galatasaray stopped losing.</h1>
+  <div class="two">
+    <div class="box">
+      <h3>Pre-registered test · 29 Nov 2026</h3>
+      <p>"After 16 Nov, awake time will be higher after losses than after wins."</p>
+      <div style="display:flex;gap:28px;align-items:flex-end;margin:22px 0 14px">
+        <div><div class="big">5</div><div style="font-size:16px;color:var(--ink2)">wins</div></div>
+        <div><div class="big" style="color:var(--blue)">3</div><div style="font-size:16px;color:var(--ink2)">draws</div></div>
+        <div><div class="big" style="color:#bbb">0</div><div style="font-size:16px;color:var(--ink2)">losses</div></div>
+      </div>
+      <p><b>Not testable.</b> The other half held up: after new wins I was awake 23 min, vs. 24 min in-sample.</p>
+    </div>
+    <div class="box" style="display:flex;flex-direction:column">
+      <h3>Inside WHOOP's black box</h3>
+      <p>HRV alone predicts <b>80 %</b> of the recovery score on unseen nights; all four signals, 82 %.</p>
+      <div class="fig" style="margin-top:10px"><img src="../figures/whoop_black_box.png" alt="WHOOP black box"></div>
+    </div>
+  </div>
+  <div class="foot"><span>My Body on Match Day</span><span>7</span></div>
+</section>
+
+<!-- 8. Conclusion -->
+<section class="slide">
+  <div class="kicker">Conclusion</div>
+  <h1>Galatasaray lives in my heart, but not in my heart-rate data</h1>
+  <ul class="points" style="margin-top:18px">
+    <li>The matches I watch leave <b>no measurable mark</b> on recovery, HRV or sleep.</li>
+    <li>What moves my body is ordinary: <b>hard training</b> (above all playing football) and <b>late nights</b>.</li>
+    <li><b>Losses</b> may be the exception – a direction worth testing with more seasons.</li>
+    <li>Method lesson: results that looked significant on one week's data moved as data arrived. <b>Pre-registration and out-of-sample checks</b> kept the study honest.</li>
+  </ul>
+  <div class="row" style="margin-top:22px">
+    <div class="stat"><div class="l"><b>Limitations</b> · one person · 3 losses · daily data only · no journal for caffeine, alcohol or exams · odds for the Süper Lig only</div></div>
+  </div>
+  <p class="sub" style="margin-top:22px;font-size:17px">Code, data and every figure: github.com/CelalAtaVarvil/dsa210-whoop-project · reproduce with <code>python src/run_all.py</code></p>
+  <div class="foot"><span>My Body on Match Day</span><span>8</span></div>
+</section>
+
+</body>
+</html>

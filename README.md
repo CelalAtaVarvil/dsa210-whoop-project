@@ -3,6 +3,8 @@
 **DSA 210 – Introduction to Data Science · Term Project**
 Celal Ata Varvil · Sabancı University
 
+📊 **[Presentation (PDF, 8 slides)](presentation/presentation.pdf)** · opens directly on GitHub
+
 > ### Key findings
 > Six months of my own WHOOP data (173 scored nights, 30 June – 24 Dec 2026) and every Galatasaray match in that period:
 >
@@ -256,6 +258,9 @@ src/
   surprise.py               H3: surprise from betting odds -> figures/surprise.png
   pilot_barcelona.py        single-match pilot
 figures/                    charts used in this README
+presentation/
+  presentation.pdf          8-slide summary (rendered from slides.html)
+  slides.html               slide source
 ```
 
 To reproduce: `pip install -r requirements.txt`, then `python src/run_all.py`. It runs every script listed above in order and regenerates all tables and figures. The data in this repository are frozen as of 24 Dec 2026; with a newer WHOOP export, replace the three CSVs in `data/raw/` and run it again.
