@@ -3,13 +3,13 @@
 **DSA 210 – Introduction to Data Science · Term Project**
 Celal Ata Varvil · Sabancı University
 
-📊 **[Presentation (PDF, 8 slides)](presentation/presentation.pdf)** · opens directly on GitHub
+📊 **[Presentation (PDF, 9 slides)](presentation/presentation.pdf)** · opens directly on GitHub
 
 > ### Key findings
 > Six months of my own WHOOP data (173 scored nights, 30 June – 24 Dec 2026) and every Galatasaray match in that period:
 >
 > 1. **Playing football costs me; watching Galatasaray does not.** After evenings when I played football myself, my next-morning recovery was about **24 points lower** (p < 0.01). After Galatasaray matches it was no lower than on any other night.
-> 2. **Training and bedtime drive my recovery.** A hard training day costs about 19 recovery points; every hour later I fall asleep costs about 4.4 points, even at the same sleep duration.
+> 2. **Training and bedtime drive my recovery.** A hard training day costs about 19 recovery points; every hour later I fall asleep costs about 4.4 points, even at the same sleep duration. Machine-learning models (random forest, gradient boosting) rank the same drivers first and do not beat a simple linear model.
 > 3. **Losses, not draws, disturb my sleep.** After the three losses I was awake 22 minutes longer than my own baseline; after all four draws I was awake *less* than usual. Three losses are a direction, not proof.
 > 4. **Surprise does not matter.** How unexpected a result was (measured with betting odds) had no relationship with my sleep or recovery.
 > 5. **WHOOP's recovery score is mostly HRV.** HRV alone predicts 80 % of the score's variation on nights the model has not seen.
@@ -58,6 +58,7 @@ A key confounder is bedtime: late kick-offs push sleep later. Sleep onset time a
 - **Alignment.** WHOOP data come in physiological cycles (wake to wake). Each cycle is mapped to the evening it starts from (sleep onset minus 12 hours), and each match to the main sleep that follows it. The calibration period before 30 June and one night with an irregular daytime main sleep are excluded.
 - **Drivers of recovery.** Ordinary least squares regression of next-morning recovery, HRV and resting heart rate on sleep onset time, sleep duration, previous-day strain, a weekend indicator and a match indicator. Consecutive nights are autocorrelated, so standard errors are HAC (Newey–West, 3 lags).
 - **WHOOP black box.** Linear regression of recovery on the raw overnight signals, scored out of sample with 5 time-ordered train/test splits.
+- **Machine learning.** Random forest and gradient boosting models predicting recovery from behaviour alone, compared with linear regression and two naive baselines using expanding-window time-series cross-validation; permutation importance to see which inputs matter.
 - **Group comparisons.** Two-sided permutation tests on differences in means (10,000–20,000 shuffles), which make no normality assumption and suit small groups.
 - **Event study.** For each match, the expected value is the mean of the 14 most recent non-match nights before the window; abnormal value = actual − expected, for nights −3 to +3 around the match.
 - **Surprise (H3).** Pre-match market-average odds converted to probabilities (bookmaker margin removed); surprise = actual points − expected points; Spearman rank correlations with match-night abnormal values.
@@ -86,6 +87,24 @@ WHOOP says recovery is built from HRV, resting heart rate, respiratory rate and 
 ![Inside WHOOP's recovery score](figures/whoop_black_box.png)
 
 In practice: **my recovery score is mostly my HRV**, and my HRV is mostly driven by how hard I trained and how late I went to bed.
+
+### Machine learning: predicting tomorrow's recovery from behaviour alone
+
+Can a model predict my recovery *before* WHOOP measures my night? I trained models using only things I do or already know: sleep onset time, sleep duration, previous-day strain, whether I played football, whether Galatasaray played, weekend, and yesterday's recovery and HRV. The overnight physiology WHOOP itself uses (HRV, resting heart rate, respiratory rate of that night) is deliberately left out. All models are trained on the past and tested on the future (5 expanding-window splits, 135 test nights).
+
+![Machine learning](figures/ml_model.png)
+
+| Model | Mean absolute error (points) | R² on future nights |
+|---|---|---|
+| Naive: tomorrow = today | 22.1 | −0.52 |
+| Training-set mean | 20.1 | −0.05 |
+| Linear regression | 15.5 | **0.31** |
+| Random forest | 16.2 | 0.25 |
+| Gradient boosting | **15.4** | 0.27 |
+
+- **Behaviour predicts recovery, but only partly.** The models cut the error by about a quarter compared with guessing the average, yet still miss by about 15 points on a typical night: most of the night-to-night variation is physiology my habits do not capture.
+- **Machine learning does not beat a straight line.** Gradient boosting has the lowest average error by a hair, linear regression the best R². With 160 nights and mostly linear relationships, the extra flexibility buys nothing.
+- **The model confirms Part 1.** The random forest relies on previous-day strain, sleep duration and bedtime. Shuffling the *Galatasaray match* input changes nothing (+0.01 points). *Played football* also adds nothing on its own, because its effect is already carried by the strain it produces.
 
 ## Football played vs. football watched
 
@@ -250,6 +269,7 @@ src/
   run_all.py                runs the whole pipeline in order
   build_dataset.py          aligns matches to sleeps -> data/processed/nights.csv
   part1_recovery_drivers.py drivers of recovery + WHOOP black box -> figures/
+  ml_recovery_model.py      machine learning: recovery from behaviour -> figures/ml_model.png
   first_look.py             match nights vs. other nights (in-sample)
   out_of_sample.py          tracker for the pre-registered test
   event_study.py            abnormal values around matches -> figures/event_study.png
@@ -259,7 +279,7 @@ src/
   pilot_barcelona.py        single-match pilot
 figures/                    charts used in this README
 presentation/
-  presentation.pdf          8-slide summary (rendered from slides.html)
+  presentation.pdf          9-slide summary (rendered from slides.html)
   slides.html               slide source
 ```
 

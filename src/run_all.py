@@ -13,6 +13,7 @@ SRC = Path(__file__).resolve().parent
 STEPS = [
     "build_dataset.py",           # raw WHOOP + matches -> data/processed/nights.csv
     "part1_recovery_drivers.py",  # what drives recovery + WHOOP black box
+    "ml_recovery_model.py",       # machine learning: predicting recovery from behaviour
     "first_look.py",              # match nights vs. other nights (in-sample)
     "out_of_sample.py",           # pre-registered test tracker
     "event_study.py",             # abnormal values around matches
